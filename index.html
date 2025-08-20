@@ -3,21 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LOVISA COUNTRY HOTEL</title>
+    <title>LOVISA COUNTRY HOTEL - Luxury Stay in the City Center</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #8e6c49;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --dark: #1a252f;
+            --text: #333333;
         }
         
         body {
-            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
             line-height: 1.6;
             background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 20px;
         }
         
         .container {
@@ -30,53 +46,45 @@
             padding: 80px 0;
         }
         
-        h1, h2, h3 {
-            font-weight: 600;
-            color: #2c3e50;
-        }
-        
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-        
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        
-        p {
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-        
-        a {
-            text-decoration: none;
-            color: #3498db;
-            transition: color 0.3s;
-        }
-        
-        a:hover {
-            color: #2980b9;
-        }
-        
         .btn {
             display: inline-block;
             padding: 12px 30px;
-            background-color: #3498db;
+            background-color: var(--secondary);
             color: white;
-            border-radius: 30px;
+            border: none;
+            border-radius: 4px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.3s;
+            cursor: pointer;
         }
         
         .btn:hover {
-            background-color: #2980b9;
+            background-color: var(--primary);
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
         }
         
         /* Header Styles */
@@ -90,20 +98,23 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            position: relative;
         }
         
         .logo {
-            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
             font-weight: 700;
             margin-bottom: 20px;
             color: white;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
         }
         
         .tagline {
             font-size: 1.5rem;
             margin-bottom: 40px;
             max-width: 700px;
+            font-weight: 300;
         }
         
         /* Navigation */
@@ -115,6 +126,7 @@
             background-color: rgba(44, 62, 80, 0.95);
             padding: 20px 0;
             z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
         
         nav .container {
@@ -124,6 +136,7 @@
         }
         
         .nav-logo {
+            font-family: 'Playfair Display', serif;
             font-size: 1.8rem;
             font-weight: 700;
             color: white;
@@ -141,6 +154,11 @@
         .nav-links a {
             color: white;
             font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
         }
         
         /* About Section */
@@ -165,11 +183,96 @@
             width: 100%;
             height: auto;
             display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Amenities Section */
+        .amenities {
+            background-color: var(--light);
+        }
+        
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .amenity-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .amenity-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .amenity-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* Rooms Section */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .room-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .room-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .room-card:hover .room-image img {
+            transform: scale(1.1);
+        }
+        
+        .room-details {
+            padding: 25px;
+        }
+        
+        .room-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .room-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .room-features li i {
+            color: var(--secondary);
+            margin-right: 10px;
         }
         
         /* Contact Section */
         .contact-section {
-            background-color: #2c3e50;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1535827841776-24afc1e255ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
             color: white;
         }
         
@@ -206,7 +309,25 @@
         .contact-icon {
             font-size: 2.5rem;
             margin-bottom: 20px;
-            color: #3498db;
+            color: var(--secondary);
+        }
+        
+        /* Additional Info */
+        .info-section {
+            background-color: var(--light);
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
         
         /* Social Media */
@@ -221,26 +342,61 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
             background-color: white;
-            color: #2c3e50;
+            color: var(--primary);
             border-radius: 50%;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             transition: all 0.3s;
         }
         
         .social-icon:hover {
             transform: translateY(-5px);
-            color: #3498db;
+            color: var(--secondary);
         }
         
         /* Footer */
         footer {
-            background-color: #1a252f;
+            background-color: var(--dark);
             color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
             text-align: center;
-            padding: 30px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         
         /* Responsive Design */
@@ -249,16 +405,20 @@
                 flex-direction: column;
             }
             
-            h1 {
-                font-size: 2.5rem;
+            .logo {
+                font-size: 3rem;
             }
             
-            h2 {
+            .section-title {
                 font-size: 2rem;
             }
             
             .nav-links {
                 display: none;
+            }
+            
+            .contact-methods {
+                flex-direction: column;
             }
         }
     </style>
@@ -270,8 +430,9 @@
             <div class="nav-logo">LOVISA</div>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#rooms">Rooms</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a href="#gallery">Gallery</a></li>
             </ul>
         </div>
     </nav>
@@ -280,7 +441,7 @@
     <header>
         <div class="container">
             <h1 class="logo">LOVISA COUNTRY HOTEL</h1>
-            <p class="tagline">Experience the perfect blend of luxury and nature in our serene countryside retreat</p>
+            <p class="tagline">Luxury accommodation in the heart of the city with country charm</p>
             <a href="#contact" class="btn">Book Your Stay</a>
         </div>
     </header>
@@ -288,12 +449,12 @@
     <!-- About Section -->
     <section id="about" class="about-section">
         <div class="container">
-            <h2>Welcome to Our Retreat</h2>
+            <h2 class="section-title text-center">Welcome to Our Retreat</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>Nestled in the heart of the countryside, LOVISA COUNTRY HOTEL offers a perfect escape from the hustle and bustle of city life. Our hotel combines modern comfort with traditional charm to create an unforgettable experience.</p>
-                    <p>Whether you're looking for a romantic getaway, a family vacation, or a peaceful business trip, our dedicated staff will ensure your stay is nothing short of perfect.</p>
-                    <p>Surrounded by breathtaking landscapes and offering top-notch amenities, LOVISA COUNTRY HOTEL is your home away from home.</p>
+                    <p>Nestled in the city center, LOVISA COUNTRY HOTEL offers a perfect escape that combines urban convenience with country charm. Our hotel provides modern comfort with traditional hospitality to create an unforgettable experience.</p>
+                    <p>Whether you're looking for a romantic getaway, a family vacation, or a productive business trip, our dedicated staff will ensure your stay is nothing short of perfect.</p>
+                    <p>Enjoy our free continental breakfast, beautiful garden, and premium amenities while being just steps away from the city's main attractions.</p>
                 </div>
                 <div class="about-image">
                     <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lovisa Country Hotel Exterior">
@@ -302,12 +463,152 @@
         </div>
     </section>
 
+    <!-- Amenities Section -->
+    <section id="amenities" class="amenities">
+        <div class="container">
+            <h2 class="section-title text-center">Hotel Amenities</h2>
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>On-Site Restaurant</h3>
+                    <p>Enjoy breakfast, lunch, and dinner at our Lovisa restaurant, serving local and international cuisine.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Free WiFi</h3>
+                    <p>Complimentary high-speed internet access available in all rooms and public areas.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h3>Free Self Parking</h3>
+                    <p>Convenient and secure parking available on site for all guests at no additional cost.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                    <h3>Airport Shuttle</h3>
+                    <p>24-hour roundtrip airport shuttle service available (surcharge applies).</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Concierge Services</h3>
+                    <p>Our 24-hour front desk and concierge team are ready to assist with all your needs.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Beautiful Garden</h3>
+                    <p>Relax in our beautifully maintained garden, a peaceful oasis in the city center.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms">
+        <div class="container">
+            <h2 class="section-title text-center">Luxurious Rooms</h2>
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Standard Room">
+                    </div>
+                    <div class="room-details">
+                        <h3>Standard Room</h3>
+                        <p>Comfortable and elegant accommodation with all the essential amenities.</p>
+                        <ul class="room-features">
+                            <li><i class="fas fa-check"></i> Free WiFi</li>
+                            <li><i class="fas fa-check"></i> Flat-screen TV with cable</li>
+                            <li><i class="fas fa-check"></i> Free bottled water</li>
+                            <li><i class="fas fa-check"></i> Ensuite bathroom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+                    </div>
+                    <div class="room-details">
+                        <h3>Deluxe Room</h3>
+                        <p>Spacious room with premium amenities and enhanced comfort.</p>
+                        <ul class="room-features">
+                            <li><i class="fas fa-check"></i> All standard features</li>
+                            <li><i class="fas fa-check"></i> Sitting area</li>
+                            <li><i class="fas fa-check"></i> Enhanced city views</li>
+                            <li><i class="fas fa-check"></i> Premium toiletries</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Suite">
+                    </div>
+                    <div class="room-details">
+                        <h3>Executive Suite</h3>
+                        <p>Luxurious suite with separate living area and premium services.</p>
+                        <ul class="room-features">
+                            <li><i class="fas fa-check"></i> Separate living room</li>
+                            <li><i class="fas fa-check"></i> Premium minibar</li>
+                            <li><i class="fas fa-check"></i> Exclusive check-in</li>
+                            <li><i class="fas fa-check"></i> Complimentary breakfast</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title text-center">Important Information</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Check-In Policy</h3>
+                    <p>Government-issued photo identification and a credit card, debit card, or cash deposit may be required at check-in for incidental charges.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Special Requests</h3>
+                    <p>Special requests are subject to availability upon check-in and may incur additional charges. Please contact the property in advance.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Payment Methods</h3>
+                    <p>We accept credit cards for payment. Extra-person charges may apply and vary depending on property policy.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Safety &amp; Security</h3>
+                    <p>Your safety is our priority. The property features a fire extinguisher, first aid kit, and 24-hour security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="contact-section">
         <div class="container">
-            <h2>Contact Us</h2>
+            <h2 class="section-title text-center">Contact Us</h2>
             <div class="contact-info">
-                <p>Reach out to us for reservations, inquiries, or special requests. Our team is available to assist you.</p>
+                <p>Reach out to us for reservations, inquiries, or special requests. Our team is available to assist you 24/7.</p>
             </div>
             <div class="contact-methods">
                 <div class="contact-method">
@@ -319,12 +620,22 @@
                     <p>0775 677772</p>
                     <p>0703 246644</p>
                 </div>
+                
                 <div class="contact-method">
                     <div class="contact-icon">
                         <i class="fas fa-envelope"></i>
                     </div>
                     <h3>Email Us</h3>
                     <p>lovisacountryhotel@gmail.com</p>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visit Us</h3>
+                    <p>City Center, Kampala</p>
+                    <p>Free self parking available</p>
                 </div>
             </div>
             
@@ -339,7 +650,36 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2023 LOVISA COUNTRY HOTEL. All rights reserved.</p>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LOVISA COUNTRY HOTEL</h3>
+                    <p>Luxury accommodation in the heart of the city with country charm and modern amenities.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#rooms">Rooms</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li>City Center, Kampala</li>
+                        <li>0701 111188</li>
+                        <li>0775 677772</li>
+                        <li>lovisacountryhotel@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 LOVISA COUNTRY HOTEL. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 </body>
